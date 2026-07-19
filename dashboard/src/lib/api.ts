@@ -328,11 +328,12 @@ async function fetchSocialPosts(
   categories: ContentCategory[],
   page: number,
 ): Promise<ContentItem[]> {
-  const usable = categories.length
-    ? categories
-    : ["technology", "sports", "gaming"];
+  const usable: ContentCategory[] =
+    categories.length > 0
+      ? categories
+      : ["technology", "sports", "entertainment"];
 
-  return usable.flatMap((c) => mockItems("social", c, page, 4));
+  return usable.flatMap((category) => mockItems("social", category, page, 4));
 }
 
 async function fetchMovies(
@@ -383,7 +384,8 @@ export async function fetchDashboardContent({
   query = "",
   page = 0,
 }: FetchContentParams): Promise<ContentItem[]> {
-  const safeCategories = categories;
+  const safeCategories: ContentCategory[] =
+    categories.length > 0 ? categories : ["technology"];
 
   const [news, recs, social, movies] = await Promise.all([
     fetchRealNews(safeCategories, page, query),
